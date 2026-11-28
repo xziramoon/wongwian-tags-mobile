@@ -50,6 +50,7 @@ export default function CnSettingsFold() {
   const raw = useCnStore((s) => s.settings);
   const update = useCnStore((s) => s.updateSetting);
   const reset = useCnStore((s) => s.resetSettings);
+  const tent = raw.size === 'tent'; // เต็นท์ใช้เฉพาะตราจีน/หน่วยราคา/สี — สไตล์ แนวกระดาษ ชื่อร้านไทย คำมุม ไม่มีผล จึงซ่อน
   const isDefault = JSON.stringify(raw) === JSON.stringify(DEFAULT_CN_SETTINGS);
 
   return (
@@ -60,6 +61,7 @@ export default function CnSettingsFold() {
       <div className="fold-body">
         <CnMobilePreview item={SAMPLE} />
 
+        {!tent && (
         <div className="cfg-full">
           <span className="cfg-lbl">สไตล์ตั้งต้น (เปลี่ยนรายใบได้ตอนเลือกแบบป้าย)</span>
           <div className="flip-kind-row">
@@ -70,6 +72,8 @@ export default function CnSettingsFold() {
             ))}
           </div>
         </div>
+        )}
+        {!tent && (
         <div className="cfg-full">
           <span className="cfg-lbl">แนวกระดาษตั้งต้น</span>
           <div className="flip-kind-row">
@@ -80,6 +84,7 @@ export default function CnSettingsFold() {
             ))}
           </div>
         </div>
+        )}
 
         <div className="cfg-full">
           <span className="cfg-lbl">ขนาดป้าย</span>
@@ -93,7 +98,7 @@ export default function CnSettingsFold() {
           <span className="fold-hint">ครึ่ง A4 = ย่อป้าย 2 ใบ/แผ่น แล้วตัดครึ่ง · เต็นท์ชั้นล่าง = ป้ายเล็ก 10×4.2 ซม. ราคาปลีก+ราคายกลังเด่น พับตั้งบนชั้น 6 ใบ/แผ่น</span>
         </div>
 
-        {TEXTS.map(({ key, label }) => (
+        {TEXTS.filter(({ key }) => !tent || key === 'shopCn' || key === 'unit').map(({ key, label }) => (
           <div key={key}>
             <span className="cfg-lbl">{label}</span>
             <input className="field-input" value={raw[key]} onChange={(e) => update(key, e.target.value)} />
