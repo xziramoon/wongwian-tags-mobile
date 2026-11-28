@@ -16,7 +16,7 @@ export default function CnMobilePreview({ item }: { item: QueueItem }) {
   if (settings.size === 'tent') {
     return (
       <div className="flip-prev cn-mprev">
-        <ScaleToFit wMm={CN_TENT.w * clampTentScale(settings.tentScale)} hMm={CN_TENT.h * 2 * clampTentScale(settings.tentScale)}>
+        <ScaleToFit wMm={CN_TENT.w * clampTentScale(settings.tentScale)} hMm={CN_TENT.cardH * clampTentScale(settings.tentScale)}>
           <CnTentCard data={d} settings={settings} />
         </ScaleToFit>
         <span className="flip-prev-cap">

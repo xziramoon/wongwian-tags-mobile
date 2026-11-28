@@ -128,7 +128,7 @@
 .cn-half .cn-pl-left .cn-pack-p { font-size: 23mm; }
 .cn-half .cn-pl-left .cn-pack-b { font-size: 11.2mm; }
 
-/* ---------- ป้ายเต็นท์ชั้นล่าง (CnSize 'tent') — หน้าป้าย 100 × 42 มม. · แผ่นคลี่ 100 × 84 มม. · 6 ใบ/แผ่น A4 ---------- */
+/* ---------- ป้ายเต็นท์ชั้นล่าง (CnSize 'tent') — หน้าป้าย 100 × 42 มม. · แผ่นคลี่ 100 × 121 มม. (หน้าบน+หน้าล่าง+ฐาน+แถบกาว) · 4 ใบ/แผ่น A4 ---------- */
 .cn-tent {
   --cn-red: #C0141C;
   box-sizing: border-box; width: 100mm; height: 42mm; border: 0.5mm solid #111; background: #fff; color: #111;
@@ -156,8 +156,11 @@
 }
 .cn-tent-u { font-weight: 800; font-size: 4.2mm; line-height: 1; color: #111; }
 .cn-tent-u2 { font-size: 3.6mm; }
-.cn-tent-card { width: 100mm; height: 84mm; display: flex; flex-direction: column; outline: 0.2mm solid #9a9a9a; outline-offset: -0.1mm; }
+.cn-tent-card { width: 100mm; height: 121mm; display: flex; flex-direction: column; outline: 0.2mm solid #9a9a9a; outline-offset: -0.1mm; }
+.cn-tent-base, .cn-tent-tab { flex: none; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 3mm; letter-spacing: 0.3px; }
+.cn-tent-base { height: 30mm; }
+.cn-tent-tab { height: 7mm; background: repeating-linear-gradient(135deg, #fff 0 1.2mm, #ececec 1.2mm 2.4mm); }
 .cn-tent-fold { flex: none; height: 0; border-top: 0.3mm dashed #C0141C; }
-.cn-sheet-tent { width: 200mm; height: 287mm; display: grid; grid-template-columns: 100mm 100mm; grid-auto-rows: 84mm; align-content: start; }
+.cn-sheet-tent { width: 200mm; height: 287mm; display: grid; grid-template-columns: 100mm 100mm; grid-auto-rows: 121mm; align-content: start; }
 .cn-mono.cn-tent .cn-tent-pl { background: #fff; color: #111; }
 .cn-mono.cn-tent .cn-tent-c2 { background: #fff; }
