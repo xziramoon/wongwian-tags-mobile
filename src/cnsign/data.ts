@@ -10,6 +10,7 @@ export interface CnSignData {
   size: string; // ว่าง = ซ่อนบรรทัด
   price: string; // จัดรูปแล้ว (มีจุลภาคหลักพัน)
   packLabel: string; // "ยกลัง 12 ขวด"
+  unit?: string; // หน่วยของสินค้า (ขวด/ชิ้น/ถุง…) — ป้ายเต็นท์ใช้เป็นหัวช่องราคา · ว่าง = 'ปลีก'
   packPrice: string; // ว่าง = ซ่อนบรรทัดยกลังทั้งบรรทัด
   barcode: string;
   branch: string;
@@ -31,6 +32,7 @@ export function fromQueueItem(item: QueueItem, settings: CnSignSettings, config:
     size: (item.Size || extractSize(item.ProductName) || '').trim(),
     price: flipNum(item.Price),
     packLabel: packType ? `${unit2} ${packType}` : unit2,
+    unit: (item.Unit || '').trim(),
     packPrice: isPrice(item.Price2) ? flipNum(item.Price2) : '',
     barcode: (item.Barcode || '').trim(),
     branch: (config.branchLabel || '').trim() || 'สาขาวงเวียน',

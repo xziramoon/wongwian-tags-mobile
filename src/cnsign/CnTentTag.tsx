@@ -23,7 +23,7 @@ export function CnTentFace({ data: d, settings: s, flip }: { data: CnSignData; s
       </div>
       <div className="cn-tent-body">
         <div className={`cn-tent-c cn-tent-c1${pack ? '' : ' solo'}`}>
-          <span className="cn-tent-lab">ราคาปลีก</span>
+          <span className="cn-tent-lab">{(d.unit || '').trim() || 'ปลีก'}</span>
           <div className="cn-tent-r">
             <span className="cn-tent-n" style={{ fontSize: mm(pf) }}>{d.price}</span>
             <span className="cn-tent-u">{s.unit}</span>
