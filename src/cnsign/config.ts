@@ -27,6 +27,9 @@ export const CN_SIZES: { value: CnSize; label: string }[] = [
 export const CN_TENT = {
   w: 100, // หน้าป้าย กว้าง × สูง (มม.) — พับครึ่งแล้วสูง ≤ 4 ซม.
   h: 42,
+  baseH: 30, // แผ่นฐาน (ด้านล่างปิดสามเหลี่ยม) — ด้านเอียง 42 + ฐาน 30 → สูงพับตั้ง ≈ 3.9 ซม.
+  tabH: 7, // แถบกาวปลายฐาน ติดกับขอบล่างหน้าบน
+  cardH: 42 * 2 + 30 + 7, // แผ่นคลี่ทั้งใบ 121 มม.
   pieceAvail: 46, pieceCap: 26, // ราคาปลีกเมื่อมีราคาลัง: ความกว้างที่ใช้ได้ / เพดานขนาดตัวเลข (มม.)
   soloAvail: 72, soloCap: 30, // ไม่มีราคาลัง: ราคาปลีกเต็มหน้า
   packAvail: 37, packCap: 20, // ราคาลัง
@@ -47,10 +50,10 @@ export const clampTentScale = (k: unknown): number => {
 export function tentGrid(k: unknown) {
   const s = clampTentScale(k);
   const cardW = CN_TENT.w * s;
-  const cardH = CN_TENT.h * 2 * s;
+  const cardH = CN_TENT.cardH * s;
   const cols = Math.max(1, Math.floor(200 / cardW));
   const rows = Math.max(1, Math.floor(287 / cardH));
-  return { cols, rows, perSheet: cols * rows, cardW, cardH, foldedCm: 3.9 * s };
+  return { cols, rows, perSheet: cols * rows, cardW, cardH, foldedCm: 3.92 * s };
 }
 export const cnScale = (size: CnSize | undefined): number => (size === 'half' ? CN_HALF_SCALE : 1);
 

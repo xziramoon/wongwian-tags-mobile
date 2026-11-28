@@ -43,7 +43,7 @@ export function CnTentFace({ data: d, settings: s, flip }: { data: CnSignData; s
   );
 }
 
-/* แผ่นคลี่ 100 × 84 มม.: หน้าบนกลับหัว + หน้าล่างตั้งปกติ: เส้นประ = ยอดเต็นท์ (แถบดำของสองหน้าชนกันตรงยอด) พับให้ด้านพิมพ์อยู่ข้างนอก */
+/* แผ่นคลี่ 100 × 121 มม.: หน้าบนกลับหัว + หน้าล่างตั้งปกติ: เส้นประ = ยอดเต็นท์ (แถบดำของสองหน้าชนกันตรงยอด) พับให้ด้านพิมพ์อยู่ข้างนอก */
 export function CnTentCard({ data, settings }: { data: CnSignData; settings: CnSignSettings }) {
   const k = clampTentScale(settings.tentScale);
   return (
@@ -51,6 +51,10 @@ export function CnTentCard({ data, settings }: { data: CnSignData; settings: CnS
       <CnTentFace data={data} settings={settings} flip />
       <div className="cn-tent-fold" />
       <CnTentFace data={data} settings={settings} />
+      <div className="cn-tent-fold" />
+      <div className="cn-tent-base">ฐาน · พับเข้าด้านใน</div>
+      <div className="cn-tent-fold" />
+      <div className="cn-tent-tab">แถบกาว</div>
     </div>
   );
 }
