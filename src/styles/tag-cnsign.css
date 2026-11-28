@@ -158,7 +158,7 @@
 .cn-tent-u2 { font-size: 3.6mm; }
 .cn-tent-card { width: 100mm; height: 121mm; display: flex; flex-direction: column; outline: 0.2mm solid #9a9a9a; outline-offset: -0.1mm; }
 .cn-tent-base, .cn-tent-tab { flex: none; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 3mm; letter-spacing: 0.3px; }
-.cn-tent-base { height: 30mm; }
+.cn-tent-base { height: 30mm; background: #dcdcdc; color: #666; font-weight: 600; }
 .cn-tent-tab { height: 7mm; background: repeating-linear-gradient(135deg, #fff 0 1.2mm, #ececec 1.2mm 2.4mm); }
 .cn-tent-fold { flex: none; height: 0; border-top: 0.3mm dashed #C0141C; }
 .cn-sheet-tent { width: 200mm; height: 287mm; display: grid; grid-template-columns: 100mm 100mm; grid-auto-rows: 121mm; align-content: start; }

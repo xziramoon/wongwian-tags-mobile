@@ -52,7 +52,7 @@ export function CnTentCard({ data, settings }: { data: CnSignData; settings: CnS
       <div className="cn-tent-fold" />
       <CnTentFace data={data} settings={settings} />
       <div className="cn-tent-fold" />
-      <div className="cn-tent-base">ฐาน · พับเข้าด้านใน</div>
+      <div className="cn-tent-base">ฐาน — ไม่ใช่ป้าย พับเข้าด้านใน</div>
       <div className="cn-tent-fold" />
       <div className="cn-tent-tab">แถบกาว</div>
     </div>

@@ -41,7 +41,7 @@ export const tentFontMm = (text: string, availMm: number, capMm: number): number
 };
 
 /* ปรับขนาดป้ายเต็นท์ (คูณทั้งแผ่นคลี่): 100% = หน้าป้าย 10 × 4.2 ซม. สูงพับตั้ง ≈ 3.9 ซม. · ใหญ่ขึ้น = ใบต่อแผ่นน้อยลง */
-export const CN_TENT_SCALE = { min: 0.7, max: 1.5, step: 0.05 };
+export const CN_TENT_SCALE = { min: 0.7, max: 2, step: 0.05 };
 export const clampTentScale = (k: unknown): number => {
   const n = Number(k);
   return Number.isFinite(n) && n > 0 ? Math.min(CN_TENT_SCALE.max, Math.max(CN_TENT_SCALE.min, n)) : 1;

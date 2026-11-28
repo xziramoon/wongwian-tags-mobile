@@ -103,9 +103,9 @@ export default function CnSettingsFold() {
             <span className="cfg-lbl">ขนาดป้ายเต็นท์ {Math.round(clampTentScale(raw.tentScale) * 100)}%</span>
             <input type="range" min={Math.round(CN_TENT_SCALE.min * 100)} max={Math.round(CN_TENT_SCALE.max * 100)} step={Math.round(CN_TENT_SCALE.step * 100)} value={Math.round(clampTentScale(raw.tentScale) * 100)} onChange={(e) => update('tentScale', Number(e.target.value) / 100)} style={{ width: '100%' }} />
             <div className="flip-kind-row">
-              {[100, 120, 140].map((p) => (
+              {[100, 120, 140, 200].map((p) => (
                 <button key={p} type="button" className={`mode-btn${Math.round(clampTentScale(raw.tentScale) * 100) === p ? ' active' : ''}`} onClick={() => update('tentScale', p / 100)}>
-                  {p}%{p === 100 ? ' เล็ก' : p === 140 ? ' ใหญ่' : ''}
+                  {p}%{p === 100 ? ' เล็ก' : p === 140 ? ' ใหญ่' : p === 200 ? ' เท่า A4' : ''}
                 </button>
               ))}
             </div>
