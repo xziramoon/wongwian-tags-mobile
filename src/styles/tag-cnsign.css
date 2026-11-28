@@ -115,3 +115,15 @@
 .cn-mono .cn-dash { background: #fff; }
 .cn-mono .cn-ph-plate { background: #fff; }
 .cn-mono .cn-ph-plate-in { border-color: #111; color: #111; }
+
+/* ครึ่ง A4: บรรทัดยกลังขยายให้ใหญ่ขึ้น (~1.2-1.3 เท่า) ให้อ่านชัดหลังย่อป้าย */
+.cn-half .cn-pack { padding: 3.2mm 0 4.4mm; }
+.cn-half .cn-pack-l { font-size: 12.8mm; }
+.cn-half .cn-pack-p { font-size: 21mm; }
+.cn-half .cn-pack-b { font-size: 10.4mm; }
+.cn-half .cn-sl .cn-pack-l { font-size: 14mm; }
+.cn-half .cn-sl .cn-pack-p { font-size: 21.4mm; }
+.cn-half .cn-sl .cn-pack-b { font-size: 11.2mm; }
+.cn-half .cn-pl-left .cn-pack-l { font-size: 12.6mm; }
+.cn-half .cn-pl-left .cn-pack-p { font-size: 23mm; }
+.cn-half .cn-pl-left .cn-pack-b { font-size: 11.2mm; }

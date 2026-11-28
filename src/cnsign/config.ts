@@ -14,6 +14,16 @@ export const cnVariant = (style: CnStyle, orient: CnOrient): CnVariant =>
 /* พื้นที่ใช้ได้ของ A4 หลังหักขอบ 5 มม. */
 export const CN_SHEET = { short: 200, long: 287, margin: 5, border: 1.6 };
 
+/* ขนาดป้าย: full = เต็มแผ่น A4 · half = ครึ่งแผ่น A4 (ย่อป้ายเดิมทั้งใบลง CN_HALF_SCALE เท่า พิมพ์ 2 ใบ/แผ่น A4 แล้วตัดครึ่ง)
+ * 0.69 → แนวตั้ง 138 × 198 มม. · แนวนอน 198 × 138 มม. (วางคู่กันได้พอดีในพื้นที่ A4 ขอบ 5 มม.) */
+export type CnSize = 'full' | 'half';
+export const CN_HALF_SCALE = 0.69;
+export const CN_SIZES: { value: CnSize; label: string }[] = [
+  { value: 'full', label: 'เต็ม A4' },
+  { value: 'half', label: 'ครึ่ง A4' },
+];
+export const cnScale = (size: CnSize | undefined): number => (size === 'half' ? CN_HALF_SCALE : 1);
+
 /* คีย์ localStorage ใหม่ — ห้ามใช้ซ้ำกับคีย์เดิมของแอป */
 export const CN_KEYS = { settings: 'cnSign.settings' };
 
@@ -24,6 +34,7 @@ export type CnInk = 'normal' | 'rich' | 'max';
 export interface CnSignSettings {
   style: CnStyle; // ค่าเริ่มต้นของสไตล์
   orient: CnOrient;
+  size: CnSize;
   shopCn: string;
   shopTh: string;
   corner: string;
@@ -36,6 +47,7 @@ export interface CnSignSettings {
 export const DEFAULT_CN_SETTINGS: CnSignSettings = {
   style: 'strip',
   orient: 'portrait',
+  size: 'full',
   shopCn: '黄六盛',
   shopTh: 'อึ้งลักเส็ง',
   corner: 'ปลีก-ส่ง',

@@ -1,6 +1,6 @@
 import type { QueueItem } from '../types';
 import CnMobilePreview from './CnMobilePreview';
-import { CN_INK_LEVELS, CN_ORIENTS, CN_REDS, CN_STYLES, DEFAULT_CN_SETTINGS } from './config';
+import { CN_INK_LEVELS, CN_ORIENTS, CN_REDS, CN_SIZES, CN_STYLES, DEFAULT_CN_SETTINGS } from './config';
 import { useUIStore } from '../store/uiStore';
 import { CN_COLOR_TESTS } from './config';
 import { sendCnColorTests } from './cnSend';
@@ -79,6 +79,18 @@ export default function CnSettingsFold() {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="cfg-full">
+          <span className="cfg-lbl">ขนาดป้าย</span>
+          <div className="flip-kind-row">
+            {CN_SIZES.map((t) => (
+              <button key={t.value} type="button" className={`mode-btn${raw.size === t.value ? ' active' : ''}`} aria-pressed={raw.size === t.value} onClick={() => update('size', t.value)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <span className="fold-hint">ครึ่ง A4 = ย่อป้ายลง พิมพ์ 2 ใบต่อแผ่น A4 (แนวตั้ง → A4 หันนอน วางซ้าย-ขวา · แนวนอน → A4 หันตั้ง วางบน-ล่าง) แล้วตัดครึ่ง</span>
         </div>
 
         {TEXTS.map(({ key, label }) => (
