@@ -1,12 +1,15 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { useQueueStore } from '../store/queueStore';
-import { CN_KEYS, DEFAULT_CN_SETTINGS, type CnSignSettings } from './config';
+import { CN_KEYS, DEFAULT_CN_SETTINGS, cnEffective, type CnSignSettings } from './config';
 
 function loadSettings(): CnSignSettings {
   try {
     const raw = localStorage.getItem(CN_KEYS.settings);
-    if (raw) return { ...DEFAULT_CN_SETTINGS, ...JSON.parse(raw) };
+    if (raw) {
+      const m = { ...DEFAULT_CN_SETTINGS, ...JSON.parse(raw) };
+      return m.size === 'tent' ? { ...m, size: 'full', tentOn: true } : m; // ค่าเก่า: เต็นท์เคยเป็นตัวเลือกขนาด
+    }
   } catch {
     /* storage เสีย/ถูกบล็อก — ใช้ค่าเริ่มต้น */
   }
@@ -42,7 +45,7 @@ export const useCnStore = create<CnState>((set) => ({
 }));
 
 /* ตั้งค่าที่ใช้วาด: โหมดขาว-ดำของป้ายจีนเอง หรือ "ปริ้นขาว-ดำ" ของทั้งแอป (config.printMono) อย่างใดอย่างหนึ่ง */
-const withApp = (s: CnSignSettings, printMono: boolean): CnSignSettings => (printMono && !s.mono ? { ...s, mono: true } : s);
+const withApp = (s: CnSignSettings, printMono: boolean): CnSignSettings => (printMono && !s.mono ? { ...cnEffective(s), mono: true } : cnEffective(s));
 
 export function useCnSettings(): CnSignSettings {
   const s = useCnStore((st) => st.settings);

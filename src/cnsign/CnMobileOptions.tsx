@@ -7,7 +7,7 @@ export default function CnMobileOptions({ item, onSet }: { item: QueueItem; onSe
   const base = useCnStore((s) => s.settings);
   const style = item.CnStyle ?? base.style;
   const orient = item.CnOrient ?? base.orient;
-  if (base.size === 'tent') return <span className="fold-hint">ป้ายเต็นท์ชั้นล่าง: ราคาปลีก + ราคายกลังบนป้ายเดียว · พิมพ์ {tentGrid(base.tentScale).perSheet} ใบ/แผ่น A4 แล้วพับครึ่งตั้ง (ไม่ต้องเลือกสไตล์/แนวกระดาษ)</span>;
+  if (base.tentOn || base.size === 'tent') return <span className="fold-hint">ป้ายเต็นท์ชั้นล่าง: ราคาปลีก + ราคายกลังบนป้ายเดียว · พิมพ์ {tentGrid(base.tentScale).perSheet} ใบ/แผ่น A4 แล้วพับครึ่งตั้ง (ไม่ต้องเลือกสไตล์/แนวกระดาษ)</span>;
   return (
     <div className="flip-ov" style={{ display: 'flex', flexDirection: 'column', gap: 8, alignSelf: 'stretch' }}>
       <div>
