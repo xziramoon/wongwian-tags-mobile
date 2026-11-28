@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { CN_INK_PARAMS, CN_TENT, cnRed, tentFontMm, type CnSignSettings } from './config';
+import { CN_INK_PARAMS, CN_TENT, clampTentScale, cnRed, tentFontMm, type CnSignSettings } from './config';
 import type { CnSignData } from './data';
 
 const mm = (n: number) => `${n.toFixed(2)}mm`;
@@ -45,8 +45,9 @@ export function CnTentFace({ data: d, settings: s, flip }: { data: CnSignData; s
 
 /* แผ่นคลี่ 100 × 84 มม.: หน้าบนกลับหัว + หน้าล่างตั้งปกติ: เส้นประ = ยอดเต็นท์ (แถบดำของสองหน้าชนกันตรงยอด) พับให้ด้านพิมพ์อยู่ข้างนอก */
 export function CnTentCard({ data, settings }: { data: CnSignData; settings: CnSignSettings }) {
+  const k = clampTentScale(settings.tentScale);
   return (
-    <div className="cn-tent-card">
+    <div className="cn-tent-card" style={k === 1 ? undefined : { zoom: k }}>
       <CnTentFace data={data} settings={settings} flip />
       <div className="cn-tent-fold" />
       <CnTentFace data={data} settings={settings} />

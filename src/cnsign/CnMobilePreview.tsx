@@ -4,7 +4,7 @@ import { useQueueStore } from '../store/queueStore';
 import { ScaleToFit } from '../flip/FlipMobilePreview';
 import { CnSignTag } from './CnSignTag';
 import { CnTentCard } from './CnTentTag';
-import { CN_SHEET, CN_TENT, cnScale } from './config';
+import { CN_SHEET, CN_TENT, cnScale, clampTentScale, tentGrid } from './config';
 import { fromQueueItem } from './data';
 import { useCnSettings } from './store';
 
@@ -16,11 +16,11 @@ export default function CnMobilePreview({ item }: { item: QueueItem }) {
   if (settings.size === 'tent') {
     return (
       <div className="flip-prev cn-mprev">
-        <ScaleToFit wMm={CN_TENT.w} hMm={CN_TENT.h * 2}>
+        <ScaleToFit wMm={CN_TENT.w * clampTentScale(settings.tentScale)} hMm={CN_TENT.h * 2 * clampTentScale(settings.tentScale)}>
           <CnTentCard data={d} settings={settings} />
         </ScaleToFit>
         <span className="flip-prev-cap">
-          ป้ายเต็นท์ชั้นล่าง · สูงพับแล้ว ≤ 4 ซม. · พับครึ่งที่เส้นประ × {d.qty} ใบ ({CN_TENT.perSheet} ใบ/แผ่น A4)
+          ป้ายเต็นท์ชั้นล่าง · สูงพับแล้ว ≤ 4 ซม. · พับครึ่งที่เส้นประ × {d.qty} ใบ ({tentGrid(settings.tentScale).perSheet} ใบ/แผ่น A4)
         </span>
       </div>
     );
