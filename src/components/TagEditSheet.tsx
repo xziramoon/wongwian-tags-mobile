@@ -397,15 +397,6 @@ export default function TagEditSheet() {
                 </select>
               </div>
               <div className="q-field">
-                <span className="q-lbl">ริบบิ้นมุมป้าย</span>
-                <input
-                  className="field-input"
-                  value={item.Ribbon || ''}
-                  onChange={(e) => setField('Ribbon', e.target.value)}
-                  placeholder="เช่น ลดพิเศษ"
-                />
-              </div>
-              <div className="q-field">
                 <span className="q-lbl">แพ็ค / ลัง</span>
                 <input
                   className="field-input"

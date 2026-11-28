@@ -427,10 +427,6 @@ export default function SettingsSheet() {
                 <SliderRow configKey="dualSz" full />
                 <SliderRow configKey="metaSz" full />
 
-                <span className="cfg-lbl cfg-sec-lbl">ริบบิ้นมุมป้าย</span>
-                <SliderRow configKey="ribbonSz" full />
-                <SliderRow configKey="ribbonX" full />
-                <SliderRow configKey="ribbonY" full />
               </div>
             </div>
 
