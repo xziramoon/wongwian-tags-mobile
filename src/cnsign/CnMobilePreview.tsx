@@ -19,7 +19,7 @@ export default function CnMobilePreview({ item }: { item: QueueItem }) {
   return (
     <div className="flip-prev cn-mprev" data-orient={d.orient}>
       <ScaleToFit wMm={w} hMm={h}>
-        <div style={k === 1 ? undefined : { zoom: k }}>
+        <div className={k === 1 ? undefined : 'cn-half'} style={k === 1 ? undefined : { zoom: k }}>
           <CnSignTag data={d} settings={settings} />
         </div>
       </ScaleToFit>
