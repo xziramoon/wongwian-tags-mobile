@@ -29,7 +29,7 @@ export default function CnMobileOptions({ item, onSet }: { item: QueueItem; onSe
           ))}
         </div>
       </div>
-      <span className="fold-hint">1 ใบ = 1 แผ่น A4 · กดปริ้นแล้วส่งไปเครื่องปริ้นปลายทาง</span>
+      <span className="fold-hint">ขนาดป้าย (เต็ม/ครึ่ง A4) ตั้งที่ตั้งค่า "ป้ายจีน A4" · เต็ม = 1 ใบ/แผ่น, ครึ่ง = 2 ใบ/แผ่น · กดปริ้นแล้วส่งไปเครื่องปริ้นปลายทาง</span>
     </div>
   );
 }
