@@ -27,7 +27,6 @@ export const CN_SIZES: { value: CnSize; label: string }[] = [
 export const CN_TENT = {
   w: 100, // หน้าป้าย กว้าง × สูง (มม.) — พับครึ่งแล้วสูง ≤ 4 ซม.
   h: 42,
-  perSheet: 6, // 2 คอลัมน์ × 3 แถว บน A4 (แผ่นคลี่ 100 × 84)
   pieceAvail: 46, pieceCap: 26, // ราคาปลีกเมื่อมีราคาลัง: ความกว้างที่ใช้ได้ / เพดานขนาดตัวเลข (มม.)
   soloAvail: 72, soloCap: 30, // ไม่มีราคาลัง: ราคาปลีกเต็มหน้า
   packAvail: 37, packCap: 20, // ราคาลัง
@@ -38,6 +37,21 @@ export const tentFontMm = (text: string, availMm: number, capMm: number): number
   return Math.min(capMm, availMm / Math.max(w, 1));
 };
 
+/* ปรับขนาดป้ายเต็นท์ (คูณทั้งแผ่นคลี่): 100% = หน้าป้าย 10 × 4.2 ซม. สูงพับตั้ง ≈ 3.9 ซม. · ใหญ่ขึ้น = ใบต่อแผ่นน้อยลง */
+export const CN_TENT_SCALE = { min: 0.7, max: 1.5, step: 0.05 };
+export const clampTentScale = (k: unknown): number => {
+  const n = Number(k);
+  return Number.isFinite(n) && n > 0 ? Math.min(CN_TENT_SCALE.max, Math.max(CN_TENT_SCALE.min, n)) : 1;
+};
+/* จัดการ์ดเต็นท์ลง A4 (พื้นที่ใช้ได้ 200 × 287 มม.) — ตรงกับ cnTentGrid ใน TAG_PRINTER.html */
+export function tentGrid(k: unknown) {
+  const s = clampTentScale(k);
+  const cardW = CN_TENT.w * s;
+  const cardH = CN_TENT.h * 2 * s;
+  const cols = Math.max(1, Math.floor(200 / cardW));
+  const rows = Math.max(1, Math.floor(287 / cardH));
+  return { cols, rows, perSheet: cols * rows, cardW, cardH, foldedCm: 3.9 * s };
+}
 export const cnScale = (size: CnSize | undefined): number => (size === 'half' ? CN_HALF_SCALE : 1);
 
 /* คีย์ localStorage ใหม่ — ห้ามใช้ซ้ำกับคีย์เดิมของแอป */
@@ -58,6 +72,7 @@ export interface CnSignSettings {
   red: string;
   mono: boolean;
   ink: CnInk;
+  tentScale: number; // ขนาดป้ายเต็นท์ (1 = 100%)
 }
 
 export const DEFAULT_CN_SETTINGS: CnSignSettings = {
@@ -71,6 +86,7 @@ export const DEFAULT_CN_SETTINGS: CnSignSettings = {
   red: INK_RED,
   mono: false,
   ink: 'rich',
+  tentScale: 1,
 };
 
 export const CN_REDS = [

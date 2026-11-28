@@ -1,6 +1,6 @@
 import type { QueueItem } from '../types';
 import CnMobilePreview from './CnMobilePreview';
-import { CN_INK_LEVELS, CN_ORIENTS, CN_REDS, CN_SIZES, CN_STYLES, DEFAULT_CN_SETTINGS } from './config';
+import { CN_INK_LEVELS, CN_ORIENTS, CN_REDS, CN_SIZES, CN_STYLES, CN_TENT_SCALE, clampTentScale, tentGrid, DEFAULT_CN_SETTINGS } from './config';
 import { useUIStore } from '../store/uiStore';
 import { CN_COLOR_TESTS } from './config';
 import { sendCnColorTests } from './cnSend';
@@ -95,8 +95,26 @@ export default function CnSettingsFold() {
               </button>
             ))}
           </div>
-          <span className="fold-hint">ครึ่ง A4 = ย่อป้าย 2 ใบ/แผ่น แล้วตัดครึ่ง · เต็นท์ชั้นล่าง = ป้ายเล็ก 10×4.2 ซม. ราคาปลีก+ราคายกลังเด่น พับตั้งบนชั้น 6 ใบ/แผ่น</span>
+          <span className="fold-hint">ครึ่ง A4 = ย่อป้าย 2 ใบ/แผ่น แล้วตัดครึ่ง · เต็นท์ชั้นล่าง = ป้ายเล็ก 10×4.2 ซม. ราคาปลีก+ราคายกลังเด่น พับตั้งบนชั้น ปรับขนาดได้</span>
         </div>
+
+        {tent && (
+          <div className="cfg-full">
+            <span className="cfg-lbl">ขนาดป้ายเต็นท์ {Math.round(clampTentScale(raw.tentScale) * 100)}%</span>
+            <input type="range" min={Math.round(CN_TENT_SCALE.min * 100)} max={Math.round(CN_TENT_SCALE.max * 100)} step={Math.round(CN_TENT_SCALE.step * 100)} value={Math.round(clampTentScale(raw.tentScale) * 100)} onChange={(e) => update('tentScale', Number(e.target.value) / 100)} style={{ width: '100%' }} />
+            <div className="flip-kind-row">
+              {[100, 120, 140].map((p) => (
+                <button key={p} type="button" className={`mode-btn${Math.round(clampTentScale(raw.tentScale) * 100) === p ? ' active' : ''}`} onClick={() => update('tentScale', p / 100)}>
+                  {p}%{p === 100 ? ' เล็ก' : p === 140 ? ' ใหญ่' : ''}
+                </button>
+              ))}
+            </div>
+            <span className="fold-hint">
+              {tentGrid(raw.tentScale).perSheet} ใบ/แผ่น A4 ({tentGrid(raw.tentScale).cols} × {tentGrid(raw.tentScale).rows}) · สูงพับตั้งประมาณ {tentGrid(raw.tentScale).foldedCm.toFixed(1)} ซม.
+              {tentGrid(raw.tentScale).foldedCm > 4 ? ' (เกิน 4 ซม.)' : ''}
+            </span>
+          </div>
+        )}
 
         {TEXTS.filter(({ key }) => !tent || key === 'shopCn' || key === 'unit').map(({ key, label }) => (
           <div key={key}>
