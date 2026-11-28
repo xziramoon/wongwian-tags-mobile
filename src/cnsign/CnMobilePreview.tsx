@@ -6,11 +6,14 @@ import { CnSignTag } from './CnSignTag';
 import { CnTentCard } from './CnTentTag';
 import { CN_SHEET, CN_TENT, cnScale, clampTentScale, tentGrid } from './config';
 import { fromQueueItem } from './data';
-import { useCnSettings } from './store';
+import { cnA4Size } from './config';
+import { useCnSettings, useCnStore } from './store';
 
 /* พรีวิวป้ายจีน A4 บนมือถือ: ทั้งแผ่น ย่อให้พอดีความกว้างจอ (วาดเป็น มม. จริงแล้ว scale) */
-export default function CnMobilePreview({ item }: { item: QueueItem }) {
-  const settings = useCnSettings();
+export default function CnMobilePreview({ item, view }: { item: QueueItem; view?: 'a4' | 'tent' }) {
+  const eff = useCnSettings();
+  const rawSize = useCnStore((s) => cnA4Size(s.settings));
+  const settings = useMemo(() => (view ? { ...eff, size: view === 'tent' ? ('tent' as const) : rawSize } : eff), [eff, rawSize, view]); // view = ล็อกให้พรีวิวแสดงเฉพาะป้ายจีน A4 หรือเต็นท์ ไม่ตามสวิตช์
   const config = useQueueStore((s) => s.config);
   const d = useMemo(() => fromQueueItem(item, settings, config), [item, settings, config]);
   if (settings.size === 'tent') {
