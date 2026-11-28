@@ -3,7 +3,8 @@ import type { QueueItem } from '../types';
 import { useQueueStore } from '../store/queueStore';
 import { ScaleToFit } from '../flip/FlipMobilePreview';
 import { CnSignTag } from './CnSignTag';
-import { CN_SHEET, cnScale } from './config';
+import { CnTentCard } from './CnTentTag';
+import { CN_SHEET, CN_TENT, cnScale } from './config';
 import { fromQueueItem } from './data';
 import { useCnSettings } from './store';
 
@@ -12,6 +13,18 @@ export default function CnMobilePreview({ item }: { item: QueueItem }) {
   const settings = useCnSettings();
   const config = useQueueStore((s) => s.config);
   const d = useMemo(() => fromQueueItem(item, settings, config), [item, settings, config]);
+  if (settings.size === 'tent') {
+    return (
+      <div className="flip-prev cn-mprev">
+        <ScaleToFit wMm={CN_TENT.w} hMm={CN_TENT.h * 2}>
+          <CnTentCard data={d} settings={settings} />
+        </ScaleToFit>
+        <span className="flip-prev-cap">
+          ป้ายเต็นท์ชั้นล่าง · สูงพับแล้ว ≤ 4 ซม. · พับครึ่งที่เส้นประ × {d.qty} ใบ ({CN_TENT.perSheet} ใบ/แผ่น A4)
+        </span>
+      </div>
+    );
+  }
   const portrait = d.orient === 'portrait';
   const k = cnScale(settings.size);
   const w = (portrait ? CN_SHEET.short : CN_SHEET.long) * k;

@@ -90,7 +90,7 @@ export default function CnSettingsFold() {
               </button>
             ))}
           </div>
-          <span className="fold-hint">ครึ่ง A4 = ย่อป้ายลง พิมพ์ 2 ใบต่อแผ่น A4 (แนวตั้ง → A4 หันนอน วางซ้าย-ขวา · แนวนอน → A4 หันตั้ง วางบน-ล่าง) แล้วตัดครึ่ง</span>
+          <span className="fold-hint">ครึ่ง A4 = ย่อป้าย 2 ใบ/แผ่น แล้วตัดครึ่ง · เต็นท์ชั้นล่าง = ป้ายเล็ก 10×4.2 ซม. ราคาปลีก+ราคายกลังเด่น พับตั้งบนชั้น 6 ใบ/แผ่น</span>
         </div>
 
         {TEXTS.map(({ key, label }) => (

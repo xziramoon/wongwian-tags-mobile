@@ -10,7 +10,9 @@ import { getCnSettings } from './store';
 export async function sendCnFromQueue(items: QueueItem[]): Promise<void> {
   const config = useQueueStore.getState().config;
   const settings = getCnSettings();
-  const groups = splitByOrient(queueToCnData(items, settings, config));
+  const data = queueToCnData(items, settings, config);
+  /* เต็นท์ชั้นล่าง: แผ่น A4 ตั้งเสมอ ไม่แยกตามแนวกระดาษ */
+  const groups = settings.size === 'tent' ? { portrait: data, landscape: [] } : splitByOrient(data);
   if (groups.portrait.length) await printBridge.publishCnSign(config, { orient: 'portrait', settings, items: groups.portrait });
   if (groups.landscape.length) await printBridge.publishCnSign(config, { orient: 'landscape', settings, items: groups.landscape });
 }
@@ -20,6 +22,6 @@ export async function sendCnColorTests(): Promise<void> {
   const config = useQueueStore.getState().config;
   const base = getCnSettings();
   for (const t of CN_COLOR_TESTS) {
-    await printBridge.publishCnSign(config, { orient: 'portrait', settings: { ...base, ink: t.ink, red: t.red ?? base.red }, items: [colorTestSample(t.label)] });
+    await printBridge.publishCnSign(config, { orient: 'portrait', settings: { ...base, size: 'full', ink: t.ink, red: t.red ?? base.red }, items: [colorTestSample(t.label)] });
   }
 }

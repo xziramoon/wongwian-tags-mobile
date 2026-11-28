@@ -16,12 +16,28 @@ export const CN_SHEET = { short: 200, long: 287, margin: 5, border: 1.6 };
 
 /* ขนาดป้าย: full = เต็มแผ่น A4 · half = ครึ่งแผ่น A4 (ย่อป้ายเดิมทั้งใบลง CN_HALF_SCALE เท่า พิมพ์ 2 ใบ/แผ่น A4 แล้วตัดครึ่ง)
  * 0.69 → แนวตั้ง 138 × 198 มม. · แนวนอน 198 × 138 มม. (วางคู่กันได้พอดีในพื้นที่ A4 ขอบ 5 มม.) */
-export type CnSize = 'full' | 'half';
+export type CnSize = 'full' | 'half' | 'tent';
 export const CN_HALF_SCALE = 0.69;
 export const CN_SIZES: { value: CnSize; label: string }[] = [
   { value: 'full', label: 'เต็ม A4' },
   { value: 'half', label: 'ครึ่ง A4' },
+  { value: 'tent', label: 'เต็นท์ชั้นล่าง' },
 ];
+/* เต็นท์ชั้นล่าง: หน้าป้ายแยกต่างหาก (CnTentTag.tsx) ไม่ใช้สไตล์/แนวกระดาษของป้ายจีน */
+export const CN_TENT = {
+  w: 100, // หน้าป้าย กว้าง × สูง (มม.) — พับครึ่งแล้วสูง ≤ 4 ซม.
+  h: 42,
+  perSheet: 6, // 2 คอลัมน์ × 3 แถว บน A4 (แผ่นคลี่ 100 × 84)
+  pieceAvail: 46, pieceCap: 26, // ราคาปลีกเมื่อมีราคาลัง: ความกว้างที่ใช้ได้ / เพดานขนาดตัวเลข (มม.)
+  soloAvail: 72, soloCap: 30, // ไม่มีราคาลัง: ราคาปลีกเต็มหน้า
+  packAvail: 37, packCap: 20, // ราคาลัง
+};
+/* ขนาดตัวเลขราคา (มม.): กว้างพอดีช่อง แต่ไม่เกินเพดาน — ตัวเลขพู่กันกว้าง ≈ 0.64em/หลัก · จุลภาค ≈ 0.3em */
+export const tentFontMm = (text: string, availMm: number, capMm: number): number => {
+  const w = Array.from(text).reduce((n, c) => n + (c === ',' || c === '.' ? 0.3 : 0.64), 0.1);
+  return Math.min(capMm, availMm / Math.max(w, 1));
+};
+
 export const cnScale = (size: CnSize | undefined): number => (size === 'half' ? CN_HALF_SCALE : 1);
 
 /* คีย์ localStorage ใหม่ — ห้ามใช้ซ้ำกับคีย์เดิมของแอป */

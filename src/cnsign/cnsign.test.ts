@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('../lib/database', () => ({ database: { find: () => undefined, search: () => [], onChange: () => () => {} } }));
 
 import type { QueueItem } from '../types';
-import { CN_COLOR_TESTS, CN_INK_PARAMS, CN_PRICE_CAP, CN_PRICE_PAD, DEFAULT_CN_SETTINGS, boostRed, cnRed, cnVariant, nameSizeFor } from './config';
+import { CN_COLOR_TESTS, CN_INK_PARAMS, CN_PRICE_CAP, CN_PRICE_PAD, CN_TENT, tentFontMm, DEFAULT_CN_SETTINGS, boostRed, cnRed, cnVariant, nameSizeFor } from './config';
 import { priceFit, type InkMetrics } from './priceFit';
 import { cnPageCount, colorTestSample, fromQueueItem, queueToCnData, splitByOrient } from './data';
 
@@ -160,5 +160,14 @@ describe('ป้ายจีน A4 · ใบทดสอบสี', () => {
     const d = colorTestSample('เข้มมาก');
     expect(d).toMatchObject({ orient: 'portrait', qty: 1, price: '35' });
     expect(d.branch).toContain('เข้มมาก');
+  });
+});
+
+describe('ป้ายเต็นท์ชั้นล่าง · ขนาดตัวเลข', () => {
+  it('ตัวเลขสั้นได้เพดาน ตัวเลขยาวหดให้พอดีช่อง', () => {
+    expect(tentFontMm('52', CN_TENT.pieceAvail, CN_TENT.pieceCap)).toBe(CN_TENT.pieceCap);
+    const long = tentFontMm('12,500', CN_TENT.packAvail, CN_TENT.packCap);
+    expect(long).toBeLessThan(CN_TENT.packCap);
+    expect(long * (5 * 0.64 + 0.3 + 0.1)).toBeLessThanOrEqual(CN_TENT.packAvail + 0.001);
   });
 });

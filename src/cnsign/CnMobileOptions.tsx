@@ -1,5 +1,5 @@
 import type { QueueItem } from '../types';
-import { CN_ORIENTS, CN_STYLES } from './config';
+import { CN_ORIENTS, CN_STYLES, CN_TENT } from './config';
 import { useCnStore } from './store';
 
 /* ตัวเลือกของป้ายจีน A4 ต่อใบ: สไตล์ + แนวกระดาษ เป็นปุ่มใหญ่ — ว่าง = ใช้ค่าตั้งต้นจากตั้งค่า "ป้ายจีน A4" */
@@ -7,6 +7,7 @@ export default function CnMobileOptions({ item, onSet }: { item: QueueItem; onSe
   const base = useCnStore((s) => s.settings);
   const style = item.CnStyle ?? base.style;
   const orient = item.CnOrient ?? base.orient;
+  if (base.size === 'tent') return <span className="fold-hint">ป้ายเต็นท์ชั้นล่าง: ราคาปลีก + ราคายกลังบนป้ายเดียว · พิมพ์ {CN_TENT.perSheet} ใบ/แผ่น A4 แล้วพับครึ่งตั้ง (ไม่ต้องเลือกสไตล์/แนวกระดาษ)</span>;
   return (
     <div className="flip-ov" style={{ display: 'flex', flexDirection: 'column', gap: 8, alignSelf: 'stretch' }}>
       <div>
