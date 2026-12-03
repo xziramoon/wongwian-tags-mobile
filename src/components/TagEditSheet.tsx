@@ -6,7 +6,7 @@ import { HAMPER_DEFAULTS } from '../lib/hamper';
 import type { DualStyle, QueueItem } from '../types';
 import TagPreview from './TagPreview';
 import FlipMobileOptions from '../flip/FlipMobileOptions';
-import CnMobileOptions from '../cnsign/CnMobileOptions';
+import CnMobileOptions, { CnTentScaleRow } from '../cnsign/CnMobileOptions';
 import { IconClose } from './Icons';
 
 /* Shared new/edit tag-design sheet, driven by uiStore.tagEditTarget:
@@ -66,6 +66,43 @@ export default function TagEditSheet() {
 
   const fs = item.NameFontSize || autoFontSize(item.ProductName, item.TagMode);
 
+  const nameSizeControl = (
+      <div className="q-field slider-row">
+        <div className="slider-header">
+          <span className="q-lbl">ขนาดตัวหนังสือชื่อ</span>
+          <span className="slider-val">
+            {fs}px
+            {fs !== autoFontSize(item.ProductName, item.TagMode) && (
+              <button
+                type="button"
+                className="flip-x"
+                title="กลับเป็นขนาดอัตโนมัติ"
+                onClick={() => setField('NameFontSize', autoFontSize(item.ProductName, item.TagMode))}
+              >
+                ↺
+              </button>
+            )}
+          </span>
+        </div>
+        <div className="stepper">
+          <button type="button" className="step-btn" onClick={() => setField('NameFontSize', Math.max(5, fs - 0.5))}>
+            −
+          </button>
+          <input
+            type="range"
+            min={5}
+            max={30}
+            step={0.5}
+            value={fs}
+            onChange={(e) => setField('NameFontSize', parseFloat(e.target.value))}
+          />
+          <button type="button" className="step-btn" onClick={() => setField('NameFontSize', Math.min(30, fs + 0.5))}>
+            +
+          </button>
+        </div>
+      </div>
+  );
+
   return (
     <div className="sheet-backdrop" onClick={closeTagEdit}>
       <div className="sheet sheet-full tag-edit-sheet" onClick={(e) => e.stopPropagation()}>
@@ -85,6 +122,14 @@ export default function TagEditSheet() {
           onChange={(e) => setField('ProductName', e.target.value)}
           placeholder="ชื่อสินค้า"
         />
+
+        {/* ป้ายจีน/เต็นท์: ขนาดชื่อ + ขนาดเต็นท์อยู่ใต้ช่องชื่อ เห็นผลบนตัวอย่างทันที (เดิมซ่อนใน "เพิ่มเติม"/ท้ายหน้า) */}
+        {item.TagMode === 'cnsign' && (
+          <>
+            {nameSizeControl}
+            <CnTentScaleRow />
+          </>
+        )}
 
         {item.TagMode === 'fridge' && (
           <div className="q-field">
@@ -423,40 +468,7 @@ export default function TagEditSheet() {
                   placeholder="—"
                 />
               </div>
-              <div className="q-field slider-row">
-                <div className="slider-header">
-                  <span className="q-lbl">ขนาดตัวหนังสือชื่อ</span>
-                  <span className="slider-val">
-                    {fs}px
-                    {fs !== autoFontSize(item.ProductName, item.TagMode) && (
-                      <button
-                        type="button"
-                        className="flip-x"
-                        title="กลับเป็นขนาดอัตโนมัติ"
-                        onClick={() => setField('NameFontSize', autoFontSize(item.ProductName, item.TagMode))}
-                      >
-                        ↺
-                      </button>
-                    )}
-                  </span>
-                </div>
-                <div className="stepper">
-                  <button type="button" className="step-btn" onClick={() => setField('NameFontSize', Math.max(5, fs - 0.5))}>
-                    −
-                  </button>
-                  <input
-                    type="range"
-                    min={5}
-                    max={30}
-                    step={0.5}
-                    value={fs}
-                    onChange={(e) => setField('NameFontSize', parseFloat(e.target.value))}
-                  />
-                  <button type="button" className="step-btn" onClick={() => setField('NameFontSize', Math.min(30, fs + 0.5))}>
-                    +
-                  </button>
-                </div>
-              </div>
+              {item.TagMode !== 'cnsign' && nameSizeControl}
               <div className="q-field">
                 <span className="q-lbl">เลื่อนราคา ซ้าย-ขวา</span>
                 <input

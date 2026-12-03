@@ -171,3 +171,13 @@ describe('ป้ายเต็นท์ชั้นล่าง · ขนาด
     expect(long * (5 * 0.64 + 0.3 + 0.1)).toBeLessThanOrEqual(CN_TENT.packAvail + 0.001);
   });
 });
+
+describe('cnNameScale (ขนาดชื่อป้ายเต็นท์)', () => {
+  it('เท่าค่าอัตโนมัติ = 1, ปรับสไลเดอร์ = สเกลตาม, ไม่มีค่า = 1', async () => {
+    const { cnNameScale } = await import('./data');
+    const base = { ProductName: 'แป้งขนมบัวลอย', TagMode: 'cnsign' } as const;
+    expect(cnNameScale({ ...base, NameFontSize: 12 })).toBe(1);
+    expect(cnNameScale({ ...base, NameFontSize: 18 })).toBe(1.5);
+    expect(cnNameScale({ ...base, NameFontSize: 0 })).toBe(1);
+  });
+});
