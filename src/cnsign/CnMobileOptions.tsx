@@ -2,6 +2,26 @@ import type { QueueItem } from '../types';
 import { CN_ORIENTS, CN_STYLES, clampTentScale, tentGrid } from './config';
 import { useCnStore } from './store';
 
+/* ปุ่มขนาดเต็นท์ 100–200% — แสดงเฉพาะตอนเลือกเต็นท์ (ใช้ใต้ช่องชื่อในหน้าแก้ไข + ในตัวเลือกป้ายจีน) */
+export function CnTentScaleRow() {
+  const base = useCnStore((s) => s.settings);
+  const upd = useCnStore((s) => s.updateSetting);
+  if (!(base.tentOn || base.size === 'tent')) return null;
+  const pct = Math.round(clampTentScale(base.tentScale) * 100);
+  return (
+    <div>
+      <span className="q-lbl">ขนาดเต็นท์ {pct}%</span>
+      <div className="flip-kind-row">
+        {[100, 120, 140, 200].map((p) => (
+          <button key={p} type="button" className={`mode-btn${pct === p ? ' active' : ''}`} aria-pressed={pct === p} onClick={() => upd('tentScale', p / 100)}>
+            {p}%{p === 200 ? ' เท่า A4' : ''}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ตัวเลือกของป้ายจีน A4 ต่อใบ: สไตล์ + แนวกระดาษ เป็นปุ่มใหญ่ — ว่าง = ใช้ค่าตั้งต้นจากตั้งค่า "ป้ายจีน A4" */
 export default function CnMobileOptions({ item, onSet }: { item: QueueItem; onSet: (field: 'CnStyle' | 'CnOrient', value: string) => void }) {
   const base = useCnStore((s) => s.settings);
@@ -9,7 +29,6 @@ export default function CnMobileOptions({ item, onSet }: { item: QueueItem; onSe
   const orient = item.CnOrient ?? base.orient;
   const tent = base.tentOn || base.size === 'tent';
   const upd = useCnStore((s) => s.updateSetting);
-  const pct = Math.round(clampTentScale(base.tentScale) * 100);
   const g = tentGrid(base.tentScale);
   const chooser = (
     <div>
@@ -28,16 +47,6 @@ export default function CnMobileOptions({ item, onSet }: { item: QueueItem; onSe
     return (
       <div className="flip-ov" style={{ display: 'flex', flexDirection: 'column', gap: 8, alignSelf: 'stretch' }}>
         {chooser}
-        <div>
-          <span className="q-lbl">ขนาดเต็นท์ {pct}%</span>
-          <div className="flip-kind-row">
-            {[100, 120, 140, 200].map((p) => (
-              <button key={p} type="button" className={`mode-btn${pct === p ? ' active' : ''}`} aria-pressed={pct === p} onClick={() => upd('tentScale', p / 100)}>
-                {p}%{p === 200 ? ' เท่า A4' : ''}
-              </button>
-            ))}
-          </div>
-        </div>
         <span className="fold-hint">เต็นท์ชั้นล่าง: ราคาปลีก + ราคายกลังบนป้ายเดียว มีฐานกับแถบกาว · {g.perSheet} ใบ/แผ่น A4 · สูงพับตั้งประมาณ {g.foldedCm.toFixed(1)} ซม.{g.foldedCm > 4 ? ' (เกิน 4 ซม.)' : ''} · ปรับละเอียดที่ตั้งค่า "ป้ายเต็นท์ชั้นล่าง"</span>
       </div>
     );

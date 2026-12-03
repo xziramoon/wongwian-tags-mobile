@@ -17,7 +17,8 @@ export function CnTentFace({ data: d, settings: s, flip }: { data: CnSignData; s
     <div className={cls} style={style}>
       <div className="cn-tent-hd">
         <span className="cn-tent-pl">{s.shopCn}</span>
-        <span className="cn-tent-nm">{d.size ? `${d.name} ${d.size}` : d.name}</span>
+        <span className="cn-tent-nm" style={d.nameScale && d.nameScale !== 1 ? { fontSize: mm(3.8 * d.nameScale) } : undefined}>{d.name}</span>
+        {d.size && <span className="cn-tent-sz">{d.size}</span>}
         <span className="cn-tent-sp" />
         <span className="cn-tent-bc">{d.barcode}</span>
       </div>

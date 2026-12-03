@@ -1,5 +1,5 @@
 import type { Config, QueueItem } from '../types';
-import { extractSize } from '../lib/utils';
+import { autoFontSize, extractSize } from '../lib/utils';
 import { DEFAULT_PACK_LABEL } from '../flip/config';
 import { flipNum } from '../flip/data';
 import { DEFAULT_CN_SETTINGS, type CnOrient, type CnSignSettings, type CnStyle } from './config';
@@ -17,12 +17,21 @@ export interface CnSignData {
   style: CnStyle;
   orient: CnOrient;
   qty: number;
+  nameScale?: number; // สเกลตัวอักษรชื่อ (ป้ายเต็นท์) — 1 = ขนาดตั้งต้น
 }
 
 const isPrice = (v: unknown) => {
   const n = parseFloat(String(v));
   return Number.isFinite(n) && n > 0;
 };
+
+/* สไลเดอร์ "ขนาดตัวหนังสือชื่อ" เทียบกับค่าอัตโนมัติของชื่อนั้น: เท่ากัน = 1 (ไม่เปลี่ยนหน้าตา) */
+export function cnNameScale(item: Pick<QueueItem, 'NameFontSize' | 'ProductName' | 'TagMode'>): number {
+  const fs = Number(item.NameFontSize);
+  const auto = autoFontSize(item.ProductName, item.TagMode);
+  if (!(fs > 0) || !(auto > 0)) return 1;
+  return Math.min(2, Math.max(0.4, fs / auto));
+}
 
 export function fromQueueItem(item: QueueItem, settings: CnSignSettings, config: Pick<Config, 'branchLabel'>): CnSignData {
   const unit2 = (item.Unit2 || '').trim() || DEFAULT_PACK_LABEL;
@@ -39,6 +48,7 @@ export function fromQueueItem(item: QueueItem, settings: CnSignSettings, config:
     style: item.CnStyle ?? settings.style ?? DEFAULT_CN_SETTINGS.style,
     orient: item.CnOrient ?? settings.orient ?? DEFAULT_CN_SETTINGS.orient,
     qty: Math.max(1, item.PrintQty || 1),
+    nameScale: cnNameScale(item),
   };
 }
 
